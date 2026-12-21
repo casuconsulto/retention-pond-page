@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>add — tunes-add</title>
+<link rel="canonical" href="https://retention-pond-page.preview.casuconsulto.click/">
+<meta property="og:title" content="add — tunes-add">
+<meta property="og:description" content="search youtube, soundcloud and suno, queue downloads, grow the library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://retention-pond-page.preview.casuconsulto.click/">
+<meta property="og:image" content="https://retention-pond-page.preview.casuconsulto.click/og-image.png">
+<meta property="og:image:alt" content="add — tunes-add title card">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="add — tunes-add">
+<meta name="twitter:description" content="search youtube, soundcloud and suno, queue downloads, grow the library.">
+<meta name="twitter:image" content="https://retention-pond-page.preview.casuconsulto.click/og-image.png">
+<link rel="icon" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="description" content="search youtube, soundcloud and suno, queue downloads, grow the library." />
+<meta name="theme-color" content="#050505" />
+<link rel="stylesheet" href="add.css" />
+</head>
+<body>
+<header class="mini-head">
+<a class="wordmark" href="/">tunes-add</a>
+<p class="sub">search youtube, soundcloud and suno — queue downloads.</p>
+</header>
+<h1>add<span class="accent">_</span></h1>
+<p class="sub">one box: type to search youtube + soundcloud, or paste a link to download it. suno works by link — paste a suno song, playlist or album url, or a bare clip id.</p>
+
+<section id="add" data-service="https://add.casuconsulto.click">
+<div id="add-disk"><p class="sub">disk: checking&hellip;</p><div class="bar"><i style="width:0%"></i></div></div>
+<!-- delegate status lines render here (see add.js, renderDelegates):
+     one line per download delegate from /api/status — master (the
+     service's own workers) plus any remote delegates — saying who is
+     online, each served source's wall state (healthy / suspect /
+     walled or cooldown until a local time), and how many leases are
+     active. empty (and hidden) when the service reports no
+     delegates, so an older service renders exactly as before. -->
+<div id="add-delegates"></div>
+<div id="add-pass" hidden>
+<p>this page is gated — the download endpoint runs code on the audio box. enter the passcode once; it stays logged in on this device.</p>
+<form id="add-login-form" class="login-form" method="post" action="/api/player/auth"><input type="text" name="username" autocomplete="username" value="oz" class="visually-hidden" aria-hidden="true" tabindex="-1" /><label for="add-passcode">passcode</label><input id="add-passcode" name="password" type="password" placeholder="passcode" aria-label="passcode" autocomplete="current-password" /> <button id="add-login" type="submit">unlock</button></form>
+<p class="sub" id="add-pass-err" hidden>wrong passcode.</p>
+</div>
+<div id="add-main" hidden>
+<div id="add-search">
+<input id="add-q" type="search" placeholder="search, or paste a youtube / soundcloud / suno link&hellip;" aria-label="search or paste a link" />
+<button id="add-go" type="button">go</button>
+</div>
+<p class="sub">suno search needs a signed-in session, so suno is link-only — paste the url. text search covers youtube + soundcloud, listed separately.</p>
+<div id="add-selbar" hidden>
+<span id="add-sel-count">0 selected</span>
+<button id="add-sel-queue" type="button">queue selected</button>
+<button id="add-sel-cancel" type="button">cancel</button>
+</div>
+<button id="add-select-toggle" type="button" hidden>select multiple</button>
+<p class="sub" id="add-status"></p>
+<!-- flagged previously-deleted tracks from the last playlist
+     submission render here (see add.js, renderSkippedDeleted): each
+     row says the track was downloaded before and deleted, with a
+     redownload button that queues it explicitly. empty otherwise. -->
+<div id="add-skipped-deleted"></div>
+<div id="add-results"></div>
+<h2>download queue</h2>
+<!-- class="tracks": the player's tap handler is delegated per
+     ul.tracks (load + afterSwap), so done-row anchors play inline in
+     the embed. the standalone page has no player, so the class only
+     affects which CSS rules apply there. -->
+<ul id="add-queue-list" class="tracks"></ul>
+<button id="add-clear-done" type="button" hidden>clear done</button>
+<p class="sub">the queue is the box's own — it keeps downloading even if you close this page.</p>
+<h2>download history</h2>
+<!-- class="tracks": same as the queue list — the player's tap
+     handler is delegated per ul.tracks, so history rows with a play
+     anchor play inline in the embed, and their delete buttons stop
+     propagation so a delete tap never plays the track. rows for
+     tracks already deleted from the library carry no play control
+     and no delete button (see add.js, refreshHistory). -->
+<ul id="add-history-list" class="tracks"></ul>
+<p class="sub">done downloads move here an hour after they finish — or right away with clear done above.</p>
+</div>
+</section>
+<main>
+<h2>recently added <span class="count" id="add-recent-count">(0 tracks)</span></h2>
+<ul class="tracks" id="add-recent">
+<li><span class="sub">nothing added yet — search above and queue a track.</span></li>
+</ul>
+</main>
+
+<script src="add.js"></script>
+</body>
+</html>
