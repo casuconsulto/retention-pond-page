@@ -69,3 +69,9 @@ projects from a registry manifest and verifies a per-deploy token live
 on the site).
 
 - [docs/history.md](docs/history.md) — history moved out of this readme
+
+## glossary
+
+| term | meaning |
+|---|---|
+| oz | the maintainer |
